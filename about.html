@@ -1,0 +1,198 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>মাদরাসা ম্যানেজমেন্ট অ্যাপ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Amiri:wght@700&display=swap">
+<style>
+/* Layout: single reading column, full-width colour bands; green hero, sand body, gold offer band */
+:root{
+  --bg:#f7f5ee; --surface:#ffffff; --fg:#1b2a22; --muted:#5a6a60;
+  --line:#dfe3d6; --green:#0f5a3c; --green-ink:#ffffff; --gold:#c8921a; --gold-soft:#fbf1d6;
+  --hero:#0c4a32; --hero-fg:#f6f1de; --wa:#1c9d57;
+  --f-body:'Hind Siliguri','Noto Sans Bengali','Kalpurush',system-ui,sans-serif;
+  --f-ar:'Amiri','Traditional Arabic',serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1713; --surface:#16211b; --fg:#e8eee9; --muted:#9db0a4; --line:#27372e;
+  --green:#4fc08a; --green-ink:#08150e; --gold:#e3b04a; --gold-soft:#2a2310; --hero:#0a2f20; --hero-fg:#f3eed8; --wa:#2bb46a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1713; --surface:#16211b; --fg:#e8eee9; --muted:#9db0a4; --line:#27372e;
+  --green:#4fc08a; --green-ink:#08150e; --gold:#e3b04a; --gold-soft:#2a2310; --hero:#0a2f20; --hero-fg:#f3eed8; --wa:#2bb46a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.75}
+.in{max-width:920px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:56px}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,4.5vw,32px);font-weight:700;margin-bottom:10px}
+.lead{color:var(--muted);margin:0 0 28px;max-width:62ch}
+.eyebrow{font-size:14px;letter-spacing:.04em;color:var(--gold);font-weight:600;margin-bottom:8px}
+.hero{background:var(--hero);color:var(--hero-fg);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 48px);padding-bottom:56px}
+.bism{font-family:var(--f-ar);font-size:28px;color:var(--gold);text-align:center;margin:0 0 22px}
+.hero h1{font-size:clamp(30px,7vw,48px);font-weight:700}
+.hero p{font-size:19px;max-width:56ch;margin:14px 0 26px;opacity:.92}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:8px;font:600 17px var(--f-body);text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.ghost{border-color:var(--hero-fg);color:var(--hero-fg);background:transparent}
+.btn:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
+.chips li{border:1px solid rgba(246,241,222,.35);border-radius:99px;padding:3px 14px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card h3{font-size:19px;margin-bottom:6px;color:var(--green)}
+.card p{margin:0;color:var(--muted);font-size:16px;line-height:1.7}
+.steps{counter-reset:s;display:grid;gap:14px;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.steps li::before{content:counter(s,bengali);width:44px;height:44px;border-radius:50%;background:var(--green);color:var(--green-ink);display:grid;place-items:center;font-weight:700;font-size:20px}
+.steps b{display:block;font-size:18px}
+.steps span{color:var(--muted)}
+.alt{background:var(--surface);border-block:1px solid var(--line)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+.two>*{min-width:0}
+.tick{padding:0;margin:0;list-style:none;display:grid;gap:10px}
+.tick li{padding-left:28px;position:relative}
+.tick li::before{content:"";position:absolute;left:0;top:.55em;width:14px;height:8px;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
+.price{background:var(--hero);color:var(--hero-fg);border-radius:14px;padding:32px 24px;text-align:center}
+.price .amt{font-size:clamp(44px,12vw,72px);font-weight:700;color:var(--gold);line-height:1.1}
+.price .per{font-size:20px}
+.offer{margin-top:20px;background:var(--gold-soft);color:var(--fg);border:2px dashed var(--gold);border-radius:12px;padding:20px 22px}
+.offer b{color:var(--green);font-size:20px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;font-size:18px}
+details p{margin:10px 0 0;color:var(--muted)}
+.contact{text-align:center}
+.num{display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:12px 0 22px}
+.num code{font:700 clamp(26px,7vw,36px) var(--f-body);letter-spacing:.04em;user-select:all}
+.copy{padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:500 15px var(--f-body);cursor:pointer}
+footer{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);font-size:15px;text-align:center}
+@media (prefers-reduced-motion:no-preference){.btn{transition:transform .15s}.btn:hover{transform:translateY(-2px)}}
+</style>
+
+<style>body{margin:0}</style></head><body>
+<header class="hero">
+ <div class="in">
+  <p class="bism">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+  <h1>মাদরাসার সব কাজ এক অ্যাপে, নিজের গুগল ড্রাইভে নিরাপদ</h1>
+  <p>ছাত্র-শিক্ষকের তথ্য, দৈনিক হাজিরা, ফলাফল, হিসাব, নোটিশ ও প্রবেশপত্র। সবকিছু বাংলায়, মোবাইল ও কম্পিউটার দুটোতেই চলে। লগইন হয় শুধু Gmail দিয়ে।</p>
+  <div class="btns">
+   <a class="btn wa" href="https://wa.me/8801938712111" target="_blank" rel="noopener">হোয়াটসঅ্যাপে যোগাযোগ</a>
+   <a class="btn ghost" href="#price">দাম ও অফার</a>
+  </div>
+  <ul class="chips"><li>সীমিত সময়ের অফার: ৬ মাসে ৫০০ টাকা</li><li>প্রথম ২ জনের জন্য ৬ মাস ফ্রি</li><li>তথ্য আপনার নিজের ড্রাইভে</li></ul>
+ </div>
+</header>
+
+<section>
+ <div class="in">
+  <div class="eyebrow">পরিচিতি</div>
+  <h2>এই অ্যাপ কী</h2>
+  <p class="lead">মাদরাসা ম্যানেজমেন্ট অ্যাপ হলো মাদরাসার দৈনন্দিন অফিসের কাজ সহজ করার একটি ওয়েব অ্যাপ। খাতা, ফাইল ও আলাদা আলাদা এক্সেল শিটের ঝামেলা কমিয়ে ছাত্র, শিক্ষক, হাজিরা, পরীক্ষা ও হিসাব এক জায়গায় রাখা যায়।</p>
+  <div class="two">
+   <p style="margin:0">প্রতিটি মাদরাসা নিজের Gmail দিয়ে ঢোকে এবং তাদের সব তথ্য সেই Gmail-এর নিজস্ব গুগল ড্রাইভে সংরক্ষিত থাকে। আমাদের সার্ভারে আপনার ছাত্র-ছাত্রীর তথ্য জমা হয় না। তাই তথ্যের মালিক সবসময় আপনি।</p>
+   <ul class="tick">
+    <li>মাদরাসার নাম, ঠিকানা, পরিচিতি ও লোগো নিজেই বদলানো যায়</li>
+    <li>পুরো ইন্টারফেস বাংলায়</li>
+    <li>ফোনে অ্যাপের মতো ইনস্টল করে চালানো যায়</li>
+    <li>যেকোনো সময় ব্যাকআপ ডাউনলোড ও রিস্টোর</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="in">
+  <div class="eyebrow">সুবিধা</div>
+  <h2>যা যা পাবেন</h2>
+  <p class="lead">মাদরাসার প্রতিদিনের প্রয়োজন মাথায় রেখে সাজানো।</p>
+  <div class="grid">
+   <div class="card"><h3>ছাত্র ও শিক্ষক</h3><p>ভর্তি, শ্রেণি, অভিভাবকের তথ্য ও ছবিসহ ছাত্র-শিক্ষকের পূর্ণ তালিকা রাখুন।</p></div>
+   <div class="card"><h3>দৈনিক হাজিরা</h3><p>প্রতিদিনের উপস্থিতি দ্রুত তুলুন এবং পরে মাস বা শ্রেণি ধরে দেখুন।</p></div>
+   <div class="card"><h3>ফলাফল ও মার্কশিট</h3><p>পরীক্ষার নম্বর ঢোকান, ফলাফল তৈরি করুন ও মার্কশিট বের করুন।</p></div>
+   <div class="card"><h3>হিসাব ও ক্যাশবুক</h3><p>বেতন, দান ও খরচের হিসাব রাখুন। আয়-ব্যয় এক নজরে দেখুন।</p></div>
+   <div class="card"><h3>নোটিশ ও PDF</h3><p>নোটিশ ও প্রয়োজনীয় কাগজ PDF করে প্রিন্ট বা শেয়ার করুন।</p></div>
+   <div class="card"><h3>পরীক্ষার প্রবেশপত্র</h3><p>পরীক্ষার আগে ছাত্রদের প্রবেশপত্র একসাথে তৈরি করুন।</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="in">
+  <div class="eyebrow">শুরু করবেন যেভাবে</div>
+  <h2>তিন ধাপে চালু</h2>
+  <ol class="steps" style="margin-top:22px">
+   <li><div><b>যোগাযোগ করুন</b><span>হোয়াটসঅ্যাপে আপনার মাদরাসার নাম ও যে Gmail ব্যবহার করবেন তা জানান।</span></div></li>
+   <li><div><b>আপনার Gmail চালু হবে</b><span>আমরা আপনার Gmail-এর অ্যাক্সেস চালু করে দেব।</span></div></li>
+   <li><div><b>লগইন করে কাজ শুরু</b><span>Gmail দিয়ে ঢুকুন, মাদরাসার তথ্য বসান। ডেটা আপনার ড্রাইভে জমা হতে থাকবে।</span></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="in">
+  <div class="eyebrow">নিরাপত্তা</div>
+  <h2>আপনার তথ্য, আপনার নিয়ন্ত্রণ</h2>
+  <ul class="tick" style="margin-top:18px">
+   <li>লগইন হয় গুগলের নিজস্ব নিরাপদ সাইন-ইনে, আলাদা পাসওয়ার্ড মনে রাখতে হয় না।</li>
+   <li>অ্যাপ শুধু নিজের তৈরি করা ফাইলটিতেই প্রবেশ করে, আপনার ড্রাইভের অন্য কোনো ফাইল দেখে না।</li>
+   <li>ছাত্র-ছাত্রীর তথ্য আমাদের সার্ভারে নয়, আপনার গুগল ড্রাইভে থাকে।</li>
+   <li>নিয়মিত ব্যাকআপ নেওয়ার সুবিধা আছে। প্রতি কিছুদিন পর একটি কপি নিজের কাছে রাখার পরামর্শ দিই।</li>
+  </ul>
+ </div>
+</section>
+
+<section id="price">
+ <div class="in">
+  <div class="eyebrow">দাম</div>
+  <h2>সীমিত সময়ের বিশেষ দাম</h2>
+  <div class="price" style="margin-top:20px">
+   <div class="per">সীমিত সময়ের অফার · প্রতি ৬ মাসে মাত্র</div>
+   <div class="amt">৫০০ টাকা</div>
+   <div>সব সুবিধা অন্তর্ভুক্ত। আলাদা কোনো লুকানো খরচ নেই।</div>
+   <div style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(246,241,222,.3)"><b style="color:var(--gold)">স্থায়ী সুবিধা:</b> অফার চলাকালীন যিনি নেবেন, তিনি পরেও সবসময় ৬ মাসে ৫০০ টাকাতেই চালিয়ে যাবেন।</div>
+  </div>
+  <div class="offer">
+   <b>বিশেষ অফার (সীমিত সময়)</b><br>
+   সর্বপ্রথম যোগাযোগকারী ২ জনের জন্য ৬ মাস সম্পূর্ণ ফ্রি। এখনই হোয়াটসঅ্যাপে মেসেজ দিন।
+  </div>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="in">
+  <div class="eyebrow">সাধারণ প্রশ্ন</div>
+  <h2>যা অনেকে জানতে চান</h2>
+  <div style="margin-top:20px">
+   <details><summary>ইন্টারনেট ছাড়া কি চলবে?</summary><p>তথ্য সংরক্ষণ ও লগইন যাচাইয়ের জন্য ইন্টারনেট লাগে। লাইসেন্স একবার যাচাই হলে সাময়িক নেট না থাকলেও কিছুদিন অ্যাপ খোলা যায়।</p></details>
+   <details><summary>আমার ছাত্রদের তথ্য কি অন্য কেউ দেখতে পারবে?</summary><p>না। তথ্য আপনার নিজের গুগল ড্রাইভের ফাইলে থাকে। যে Gmail দিয়ে লগইন করবেন, শুধু সেই অ্যাকাউন্টের মাধ্যমেই তা খোলে।</p></details>
+   <details><summary>একাধিক শিক্ষক কি একই অ্যাকাউন্ট ব্যবহার করতে পারবেন?</summary><p>প্রতিটি মাদরাসার জন্য একটি Gmail অ্যাকাউন্ট নির্ধারিত থাকে। কয়েকজনকে ব্যবহার করতে দিতে চাইলে যোগাযোগ করে জেনে নিন।</p></details>
+   <details><summary>মেয়াদ শেষ হলে কী হবে?</summary><p>আপনার তথ্য ড্রাইভেই থাকে, মুছে যায় না। নবায়ন করলে আবার আগের মতো চালু হয়। ব্যাকআপও নামিয়ে রাখতে পারবেন।</p></details>
+   <details><summary>নিজের মাদরাসার নাম ও লোগো বসানো যাবে?</summary><p>হ্যাঁ। সেটিংসে গিয়ে মাদরাসার নাম, ঠিকানা, পরিচিতি ও লোগো নিজেই বসানো যায়।</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="contact">
+ <div class="in">
+  <div class="eyebrow">যোগাযোগ</div>
+  <h2>আজই কথা বলুন</h2>
+  <p class="lead" style="margin-inline:auto">আপনার মাদরাসার জন্য অ্যাপ চালু করতে বা কিছু জানতে সরাসরি মেসেজ দিন।</p>
+  <div><b>মাওলানা যাকওয়ান আহমদ</b></div>
+  <div class="num"><code id="n">০১৯৩৮৭১২১১১</code><button class="copy" id="cp" type="button">নম্বর কপি</button></div>
+  <div class="btns" style="justify-content:center">
+   <a class="btn wa" href="https://wa.me/8801938712111" target="_blank" rel="noopener">হোয়াটসঅ্যাপে মেসেজ দিন</a>
+   <a class="btn" style="border-color:var(--green);color:var(--green)" href="https://jakwanahmadparsenal.github.io/madrasha-management-/" target="_blank" rel="noopener">অ্যাপটি দেখুন</a>
+  </div>
+ </div>
+</section>
+
+<footer><div class="in">মাদরাসা ম্যানেজমেন্ট অ্যাপ · মাওলানা যাকওয়ান আহমদ</div></footer>
+
+<script>
+document.getElementById('cp').addEventListener('click',function(){
+  var b=this,t='01938712111';
+  function ok(){b.textContent='কপি হয়েছে';setTimeout(function(){b.textContent='নম্বর কপি'},1800)}
+  try{navigator.clipboard.writeText(t).then(ok,function(){sel()})}catch(e){sel()}
+  function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('n'));var s=getSelection();s.removeAllRanges();s.addRange(r)}
+});
+</script>
+</body></html>
